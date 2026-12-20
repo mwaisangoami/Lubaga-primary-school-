@@ -1,0 +1,6 @@
+{
+  "name": "Lubaga Primary School",
+  "description": "Cloud school portal for Lubaga Primary School (Nnyelele, Bujonde, Kyela, Mbeya) where the Head of School manages learners, timetables, results, and news, and pupils and parents share comments and ideas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

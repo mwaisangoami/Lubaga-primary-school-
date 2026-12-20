@@ -1,0 +1,184 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Explicit Head of School administrator privilege marker.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID of the administrator" },
+        "email": { "type": "string", "description": "Verified email address" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "HeadEmail": {
+      "title": "HeadEmail",
+      "description": "Authorized Google email address granted Head of School access.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Lowercase verified Google email" },
+        "label": { "type": "string", "description": "Display label such as Head of School" },
+        "addedByUid": { "type": "string", "description": "UID of the designer or Head who granted access" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "label", "addedByUid", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated portal user profile for Lubaga School.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "description": "Firebase Auth UID owning this profile" },
+        "schoolId": { "type": "string", "description": "School identifier such as LUB-S01 or HEAD-001" },
+        "email": { "type": "string", "description": "Lowercase Google account email" },
+        "fullName": { "type": "string", "description": "Display full name" },
+        "role": { "type": "string", "enum": ["STUDENT", "PUPIL", "PARENT", "HEAD"] },
+        "className": { "type": "string", "description": "Grade or office label" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "schoolId", "email", "fullName", "role", "className", "createdAt", "updatedAt"]
+    },
+    "Learner": {
+      "title": "Learner",
+      "description": "Official student or pupil record managed by the Head of School.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "description": "Unique uppercase student or pupil ID" },
+        "fullName": { "type": "string" },
+        "role": { "type": "string", "enum": ["STUDENT", "PUPIL"] },
+        "className": { "type": "string" },
+        "attendancePercent": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "classRank": { "type": "string" },
+        "learnerEmail": { "type": "string", "description": "Lowercase Google email of the student/pupil" },
+        "parentEmails": { "type": "array", "items": { "type": "string" }, "description": "Lowercase Google emails of linked parents" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "fullName", "role", "className", "attendancePercent", "classRank", "learnerEmail", "parentEmails", "createdAt", "updatedAt"]
+    },
+    "TimetableEntry": {
+      "title": "TimetableEntry",
+      "description": "Official weekly timetable period controlled by the Head of School.",
+      "type": "object",
+      "properties": {
+        "ownerSchoolId": { "type": "string" },
+        "viewerEmails": { "type": "array", "items": { "type": "string" } },
+        "dayOfWeek": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "periodNumber": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "subject": { "type": "string" },
+        "teacher": { "type": "string" },
+        "room": { "type": "string" },
+        "entryType": { "type": "string", "enum": ["LESSON", "LAB", "ASSEMBLY", "BREAK", "CLUB"] },
+        "accentKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerSchoolId", "viewerEmails", "dayOfWeek", "periodNumber", "startTime", "endTime", "subject", "teacher", "room", "entryType", "accentKey", "createdAt", "updatedAt"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Official exam score and remark published by the Head of School.",
+      "type": "object",
+      "properties": {
+        "ownerSchoolId": { "type": "string" },
+        "viewerEmails": { "type": "array", "items": { "type": "string" } },
+        "term": { "type": "string" },
+        "subject": { "type": "string" },
+        "subjectCode": { "type": "string" },
+        "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "courseworkScore": { "type": "integer", "minimum": 0, "maximum": 30 },
+        "examScore": { "type": "integer", "minimum": 0, "maximum": 70 },
+        "teacher": { "type": "string" },
+        "remark": { "type": "string" },
+        "accentKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerSchoolId", "viewerEmails", "term", "subject", "subjectCode", "score", "courseworkScore", "examScore", "teacher", "remark", "accentKey", "createdAt", "updatedAt"]
+    },
+    "SchoolNews": {
+      "title": "SchoolNews",
+      "description": "Official school announcement published by the Head of School.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["ACADEMIC", "EVENTS", "SPORTS", "CIRCULARS"] },
+        "audience": { "type": "string", "enum": ["ALL", "STUDENTS", "PUPILS", "PARENTS"] },
+        "author": { "type": "string" },
+        "publishedDate": { "type": "string" },
+        "eventDate": { "type": "string" },
+        "venue": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "summary", "body", "category", "audience", "author", "publishedDate", "eventDate", "venue", "imageKey", "pinned", "createdAt", "updatedAt"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "Shared community comments and Things to Do requests from students, pupils, parents, and Head.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorSchoolId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string", "enum": ["STUDENT", "PUPIL", "PARENT", "HEAD"] },
+        "targetType": { "type": "string", "enum": ["BOARD", "NEWS"] },
+        "targetId": { "type": "string" },
+        "feedbackType": { "type": "string", "enum": ["COMMENT", "IDEA"] },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "supportCount": { "type": "integer", "minimum": 0 },
+        "supporterUids": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["OPEN", "REVIEWING", "PLANNED", "DONE"] },
+        "headReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorSchoolId", "authorName", "authorRole", "targetType", "targetId", "feedbackType", "title", "message", "supportCount", "supporterUids", "status", "headReply", "createdAt", "updatedAt"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Head of School administrator docs."
+    },
+    "/head_emails/{emailLower}": {
+      "schema": { "$ref": "#/entities/HeadEmail" },
+      "description": "Appointed Head of School Google emails managed by the designer or current Head."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private authenticated user profile."
+    },
+    "/learners/{schoolId}": {
+      "schema": { "$ref": "#/entities/Learner" },
+      "description": "Official learner roster controlled by Head of School."
+    },
+    "/timetables/{entryId}": {
+      "schema": { "$ref": "#/entities/TimetableEntry" },
+      "description": "Official class schedules scoped by viewerEmails."
+    },
+    "/exam_results/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Official exam results scoped by viewerEmails."
+    },
+    "/school_news/{newsId}": {
+      "schema": { "$ref": "#/entities/SchoolNews" },
+      "description": "Official school announcements published by Head of School."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/Feedback" },
+      "description": "Community comments and Things to Do ideas."
+    }
+  }
+}
